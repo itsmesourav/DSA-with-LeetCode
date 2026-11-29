@@ -1,6 +1,6 @@
-class Solution:
-    def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
-
+class Solution(object):
+    def friendRequests(self, n, restrictions, requests):
+        
         parent = list(range(n))
 
         def find(x):
