@@ -1,10 +1,14 @@
-class Solution:
-    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
 
-        import math
+class Solution(object):
+    def nthUglyNumber(self, n, a, b, c):
+
+        def gcd(x, y):
+            while y:
+                x, y = y, x % y
+            return x
 
         def lcm(x, y):
-            return (x // math.gcd(x, y)) * y
+            return (x // gcd(x, y)) * y
 
         ab = lcm(a, b)
         bc = lcm(b, c)
