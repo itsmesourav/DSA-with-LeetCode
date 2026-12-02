@@ -1,6 +1,6 @@
 
-class Solution:
-    def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
+class Solution(object):
+    def smallestStringWithSwaps(self, s, pairs):
         n = len(s)
         parent = list(range(n))
         rank = [0] * n
@@ -29,20 +29,22 @@ class Solution:
         for a, b in pairs:
             union(a, b)
 
-        # Group characters by connected component
+        # Group characters
         groups = {}
 
         for i in range(n):
             root = find(i)
+
             if root not in groups:
                 groups[root] = []
+
             groups[root].append(s[i])
 
-        # Sort characters in each group
+        # Sort each group in reverse order
         for root in groups:
             groups[root].sort(reverse=True)
 
-        # Build the smallest string
+        # Build smallest string
         result = []
 
         for i in range(n):
