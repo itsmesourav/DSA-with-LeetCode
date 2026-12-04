@@ -1,5 +1,5 @@
-class Solution:
-    def firstMatchingIndex(self, s: str) -> int:
+class Solution(object):
+    def firstMatchingIndex(self, s):
         n = len(s)
 
         for i in range(n):
