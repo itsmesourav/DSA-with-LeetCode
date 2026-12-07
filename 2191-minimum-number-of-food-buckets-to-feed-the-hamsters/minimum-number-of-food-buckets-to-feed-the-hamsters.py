@@ -1,21 +1,32 @@
-class Solution:
-    def minimumBuckets(self, hamsters: str) -> int:
+
+class Solution(object):
+    def minimumBuckets(self, hamsters):
         n = len(hamsters)
+        hamsters = list(hamsters)
         buckets = 0
-        i = 0
-        
-        while i < n:
+
+        for i in range(n):
+
+            if hamsters[i] == 'B':
+                continue
+
             if hamsters[i] == 'H':
-                # Try placing a bucket to the right to potentially feed hamsters[i + 2]
+
+                # Already fed by left bucket
+                if i > 0 and hamsters[i - 1] == 'B':
+                    continue
+
+                # Place bucket on right
                 if i + 1 < n and hamsters[i + 1] == '.':
+                    hamsters[i + 1] = 'B'
                     buckets += 1
-                    i += 2  # Skip i + 1 (bucket) and i + 2 (already fed if it's 'H')
-                # Otherwise, try placing a bucket to the left
-                elif i - 1 >= 0 and hamsters[i - 1] == '.':
+
+                # Otherwise place bucket on left
+                elif i > 0 and hamsters[i - 1] == '.':
+                    hamsters[i - 1] = 'B'
                     buckets += 1
-                # If neither adjacent spot is available, it's impossible
+
                 else:
                     return -1
-            i += 1
-            
+
         return buckets
