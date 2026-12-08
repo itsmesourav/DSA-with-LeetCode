@@ -1,12 +1,16 @@
 
-class Solution:
-    def minimumAverageDifference(self, nums: list[int]) -> int:
+class Solution(object):
+    def minimumAverageDifference(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
         n = len(nums)
         total = sum(nums)
 
         left_sum = 0
         min_diff = float('inf')
-        answer = 0
+        ans = 0
 
         for i in range(n):
             left_sum += nums[i]
@@ -24,6 +28,6 @@ class Solution:
 
             if diff < min_diff:
                 min_diff = diff
-                answer = i
+                ans = i
 
-        return answer
+        return ans
