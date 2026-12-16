@@ -1,9 +1,6 @@
-class Solution(object):
-    def missingNumber(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
+
+class Solution:
+    def missingNumber(self, nums: list[int]) -> int:
         n = len(nums)
 
         expected_sum = n * (n + 1) // 2
