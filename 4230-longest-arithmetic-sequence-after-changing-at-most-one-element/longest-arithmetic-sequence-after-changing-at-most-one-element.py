@@ -1,9 +1,7 @@
-class Solution(object):
-    def longestArithmetic(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
+from typing import List
+
+class Solution:
+    def longestArithmetic(self, nums: List[int]) -> int:
         n = len(nums)
         
         # left[i]: length of longest arithmetic subarray ending at i
@@ -24,7 +22,7 @@ class Solution(object):
             else:
                 right[i] = 2
                 
-        # Maximum without any changes
+        # Maximum without any changes (or just extending by 1 from either side)
         ans = max(left)
         
         for i in range(n):
