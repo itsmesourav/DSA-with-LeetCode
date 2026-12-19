@@ -1,5 +1,5 @@
-class Solution:
-    def isPrefixString(self, s: str, words: list[str]) -> bool:
+class Solution(object):
+    def isPrefixString(self, s, words):
         result = ""
 
         for word in words:
