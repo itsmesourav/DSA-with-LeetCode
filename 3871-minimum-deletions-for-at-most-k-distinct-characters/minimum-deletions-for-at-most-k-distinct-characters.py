@@ -1,4 +1,3 @@
-
 class Solution(object):
     def minDeletion(self, s, k):
         freq = {}
