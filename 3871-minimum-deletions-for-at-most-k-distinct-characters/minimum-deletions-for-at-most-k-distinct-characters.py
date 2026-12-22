@@ -1,5 +1,6 @@
-class Solution:
-    def minDeletion(self, s: str, k: int) -> int:
+
+class Solution(object):
+    def minDeletion(self, s, k):
         freq = {}
 
         for ch in s:
