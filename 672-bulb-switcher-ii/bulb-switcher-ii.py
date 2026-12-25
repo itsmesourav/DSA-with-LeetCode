@@ -1,6 +1,6 @@
 
-class Solution(object):
-    def flipLights(self, n, presses):
+class Solution:
+    def flipLights(self, n: int, presses: int) -> int:
         if presses == 0:
             return 1
 
