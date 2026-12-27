@@ -1,5 +1,5 @@
-class Solution(object):
-    def trafficSignal(self, timer):
+class Solution:
+    def trafficSignal(self, timer: int) -> str:
         if timer == 0:
             return "Green"
         elif timer == 30:
