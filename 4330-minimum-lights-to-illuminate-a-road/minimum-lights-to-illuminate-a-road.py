@@ -1,6 +1,6 @@
 
-class Solution:
-    def minLights(self, lights: list[int]) -> int:
+class Solution(object):
+    def minLights(self, lights):
         n = len(lights)
         diff = [0] * (n + 1)
 
@@ -14,17 +14,15 @@ class Solution:
 
         ans = 0
         coverage = 0
-        i = 0
         extra_right = -1
 
-        while i < n:
+        for i in range(n):
             coverage += diff[i]
 
             if coverage > 0 or i <= extra_right:
-                i += 1
-            else:
-                ans += 1
-                extra_right = min(n - 1, i + 2)
-                i += 1
+                continue
+
+            ans += 1
+            extra_right = min(n - 1, i + 2)
 
         return ans
