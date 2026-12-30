@@ -1,10 +1,6 @@
-class Solution(object):
-    def kthDistinct(self, arr, k):
-        """
-        :type arr: List[str]
-        :type k: int
-        :rtype: str
-        """
+
+class Solution:
+    def kthDistinct(self, arr: list[str], k: int) -> str:
         freq = {}
 
         # Step 1: Count frequency of each string
