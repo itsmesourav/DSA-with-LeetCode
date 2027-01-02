@@ -1,5 +1,5 @@
-class Solution:
-    def secondHighest(self, s: str) -> int:
+class Solution(object):
+    def secondHighest(self, s):
         digits = set()
 
         for ch in s:
@@ -9,6 +9,6 @@ class Solution:
         digits = sorted(digits, reverse = True)
 
         if len(digits) < 2:
-            return -1
-        
+            return - 1
+
         return digits[1]
